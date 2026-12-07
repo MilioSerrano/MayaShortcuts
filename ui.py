@@ -1134,8 +1134,8 @@ class ShortcutsPanel(qt.QtWidgets.QWidget):
             lambda state: config.set_value("open_at_cursor", bool(state)))
 
         menu.addSeparator()
-        menu.addAction("Export my bar...", self._export)
-        menu.addAction("Import a bar...", self._import)
+        menu.addAction("Export preset...", self._export)
+        menu.addAction("Import preset...", self._import)
         menu.addAction("Open my settings folder", self._open_data_dir)
 
         menu.addSeparator()
@@ -1168,7 +1168,7 @@ class ShortcutsPanel(qt.QtWidgets.QWidget):
     def _reset(self):
         confirm = qt.QtWidgets.QMessageBox.question(
             self, "Clear shortcuts",
-            "Remove every button from the current bar?")
+            "Remove every button from the current preset?")
         if confirm == qt.BUTTON_YES:
             self._records = config.reset_shortcuts()
             self.rebuild()
@@ -1180,7 +1180,7 @@ class ShortcutsPanel(qt.QtWidgets.QWidget):
         stamp = datetime.now().strftime("%Y%m%d")
         suggested = config.DATA_DIR / f"MayaShortcuts-{stamp}.json"
         path, _ = qt.QtWidgets.QFileDialog.getSaveFileName(
-            self, "Export shortcut bar", str(suggested), "JSON files (*.json)")
+            self, "Export preset", str(suggested), "JSON files (*.json)")
         if not path:
             return
         try:
@@ -1193,7 +1193,7 @@ class ShortcutsPanel(qt.QtWidgets.QWidget):
     def _import(self):
         """Replace or extend the bar from a file the artist chooses."""
         path, _ = qt.QtWidgets.QFileDialog.getOpenFileName(
-            self, "Import shortcut bar", str(config.DATA_DIR),
+            self, "Import preset", str(config.DATA_DIR),
             "JSON files (*.json)")
         if not path:
             return
@@ -1206,12 +1206,12 @@ class ShortcutsPanel(qt.QtWidgets.QWidget):
 
         incoming = len(bundle["shortcuts"])
         box = qt.QtWidgets.QMessageBox(self)
-        box.setWindowTitle("Import shortcut bar")
+        box.setWindowTitle("Import preset")
         box.setText(f"{incoming} buttons in that file.")
         box.setInformativeText(
-            "Replace swaps your bar for this one. Add keeps what you have and "
-            "appends anything new. Either way your current bar is backed up "
-            "first.")
+            "Replace swaps your current preset for this one. Add keeps what you "
+            "have and appends anything new. Either way your current preset is "
+            "backed up first.")
         replace = box.addButton("Replace", qt.MESSAGE_ACCEPT_ROLE)
         append = box.addButton("Add to mine", qt.MESSAGE_ACTION_ROLE)
         box.addButton(qt.MESSAGE_CANCEL)
@@ -1225,7 +1225,7 @@ class ShortcutsPanel(qt.QtWidgets.QWidget):
         self._records = config.ordered(config.load_shortcuts())
         self.rebuild()
         verb = "Replaced with" if clicked is replace else "Added"
-        self.say(f"{verb} {added} buttons. Previous bar saved as {backup.name}.")
+        self.say(f"{verb} {added} buttons. Previous preset saved as {backup.name}.")
 
     def _open_data_dir(self):
         """Show the folder holding the bar, for copying it off this machine."""
