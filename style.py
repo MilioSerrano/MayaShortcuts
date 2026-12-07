@@ -1,25 +1,18 @@
 """Look and feel.
 
-The palette is kept in step with the other panels this bar is usually docked
-beside, so they read as one toolset: the near-black background, the dark green
-primary, and the red kept for the one destructive action. The stylesheet is
-self-contained rather than imported from another tool, because tools are
-deployed and updated independently, and a panel that silently loses its
-styling when its neighbour is removed is worse than a duplicated string.
-
-The colours are the toolset's; the sizes are not. This one is a bar meant to be
-docked into a Maya workspace, so it carries no logo or header, and its
-padding is cut to what still leaves a button easy to hit.
+Styled with Maya's native dark-gray palette (``#444444`` panel background,
+``#5d5d5d`` buttons, ``#2b2b2b`` inputs/menus, and ``#5285a6`` Maya blue
+highlights) so the bar blends seamlessly when docked into a Maya workspace.
 """
 
 from __future__ import annotations
 
 from . import qtcompat as qt
 
-PRIMARY = "#24493E"
+PRIMARY = "#5285a6"
 
 #: Offered first when colouring a button. Dark and muted on purpose, so white
-#: labels stay readable and a coloured bar still sits with the other panels;
+#: labels stay readable and a coloured bar still sits with Maya's panels;
 #: anything else is a click away under Custom.
 BUTTON_COLORS = (
     ("Green", "#24493e"),
@@ -38,32 +31,31 @@ DROP_MARK = "#ffffff"
 
 STYLESHEET = """
 QWidget#MayaShortcutsPanel {
-    background-color: #1e1e1e;
+    background-color: #444444;
 }
-/* Painted rather than left transparent. A transparent viewport takes its
-   colour from Maya's own palette, not from the panel behind it, so the button
-   area came out a different grey from everything around it. */
+/* Painted rather than left transparent so the scroll viewport always matches
+   the panel background in both docked and floating windows. */
 QScrollArea {
-    background-color: #1e1e1e;
+    background-color: #444444;
     border: none;
 }
 QScrollArea > QWidget#qt_scrollarea_viewport {
-    background-color: #1e1e1e;
+    background-color: #444444;
 }
 QWidget#buttonCanvas {
-    background-color: #1e1e1e;
+    background-color: #444444;
 }
 QLabel {
-    color: #ffffff;
+    color: #eeeeee;
     background: transparent;
 }
 QLabel:disabled {
-    color: #6f6f6f;
+    color: #7a7a7a;
 }
 QLabel#titleLabel {
     font-size: 16px;
     font-weight: bold;
-    color: #ffffff;
+    color: #eeeeee;
 }
 QLabel#subtitleLabel {
     font-size: 11px;
@@ -71,59 +63,60 @@ QLabel#subtitleLabel {
 }
 QLabel#pathLabel {
     font-size: 10px;
-    color: #8f8f8f;
+    color: #aaaaaa;
 }
 QLabel#groupLabel {
     font-size: 10px;
     font-weight: bold;
-    color: #8f8f8f;
+    color: #b8b8b8;
     padding: 1px 0 0 1px;
 }
 QLabel#statusLabel {
     font-size: 10px;
-    color: #ffffff;
+    color: #eeeeee;
     padding: 2px 6px;
-    background-color: #262626;
-    border: 1px solid #333333;
+    background-color: #373737;
+    border: 1px solid #2e2e2e;
     border-radius: 3px;
 }
 QFrame#headerFrame {
-    background-color: #242424;
-    border: 1px solid #333333;
-    border-radius: 8px;
+    background-color: #3b3b3b;
+    border: 1px solid #2e2e2e;
+    border-radius: 6px;
 }
 QPushButton {
-    background-color: #3a3a3a;
-    color: #ffffff;
-    border: 1px solid #4a4a4a;
+    background-color: #5d5d5d;
+    color: #eeeeee;
+    border: 1px solid #333333;
     border-radius: 4px;
     padding: 3px 8px;
 }
 QPushButton:hover {
-    background-color: #1e3f35;
-    border-color: #24493E;
+    background-color: #6a6a6a;
+    border-color: #5285a6;
 }
 QPushButton:pressed {
-    background-color: #182f29;
+    background-color: #484848;
 }
 QPushButton:disabled {
+    background-color: #4c4c4c;
     color: #8a8a8a;
 }
 
 QPushButton#shortcutButton {
-    background-color: #3a3a3a;
-    color: #ffffff;
-    border: 1px solid #4a4a4a;
+    background-color: #5d5d5d;
+    color: #eeeeee;
+    border: 1px solid #333333;
     border-radius: 4px;
     padding: 3px 6px;
     text-align: center;
 }
 QPushButton#shortcutButton:hover {
-    background-color: #1e3f35;
-    border-color: #24493E;
+    background-color: #6a6a6a;
+    border-color: #5285a6;
 }
 QPushButton#shortcutButton:pressed {
-    background-color: #182f29;
+    background-color: #484848;
 }
 QPushButton#shortcutButton[dropTarget="before"] {
     border-left: 3px solid #ffffff;
@@ -135,33 +128,33 @@ QLabel#groupLabel[dropTarget="before"] {
     border-top: 2px solid #ffffff;
 }
 QLabel#groupLabel[dropTarget="into"] {
-    background-color: #24493E;
+    background-color: #5285a6;
     color: #ffffff;
 }
 
 QComboBox {
-    background-color: #262626;
-    color: #ffffff;
-    border: 1px solid #3a3a3a;
-    border-radius: 6px;
+    background-color: #2b2b2b;
+    color: #eeeeee;
+    border: 1px solid #555555;
+    border-radius: 4px;
     padding: 5px 8px;
 }
 QComboBox:hover {
-    border-color: #24493E;
+    border-color: #5285a6;
 }
 QComboBox QAbstractItemView {
-    background-color: #262626;
-    color: #ffffff;
-    border: 1px solid #3a3a3a;
-    selection-background-color: #24493E;
+    background-color: #2b2b2b;
+    color: #eeeeee;
+    border: 1px solid #555555;
+    selection-background-color: #5285a6;
     outline: none;
 }
 QGroupBox {
-    background-color: #242424;
-    color: #d0d0d0;
+    background-color: #3b3b3b;
+    color: #d8d8d8;
     font-weight: bold;
-    border: 1px solid #333333;
-    border-radius: 8px;
+    border: 1px solid #2e2e2e;
+    border-radius: 6px;
     margin-top: 10px;
     padding: 10px 8px 8px 8px;
 }
@@ -170,40 +163,40 @@ QGroupBox::title {
     subcontrol-position: top left;
     left: 10px;
     padding: 0 4px;
-    color: #d0d0d0;
+    color: #d8d8d8;
 }
 QLineEdit, QPlainTextEdit {
-    background-color: #262626;
-    color: #ffffff;
-    border: 1px solid #3a3a3a;
-    border-radius: 6px;
+    background-color: #2b2b2b;
+    color: #eeeeee;
+    border: 1px solid #555555;
+    border-radius: 4px;
     padding: 4px;
 }
 QLineEdit:focus, QPlainTextEdit:focus {
-    border-color: #24493E;
+    border-color: #5285a6;
 }
 QMenu {
-    background-color: #262626;
-    color: #ffffff;
-    border: 1px solid #3a3a3a;
+    background-color: #373737;
+    color: #eeeeee;
+    border: 1px solid #262626;
     padding: 4px;
-    border-radius: 6px;
+    border-radius: 4px;
 }
 QMenu::item {
     padding: 6px 18px;
 }
 QMenu::item:selected {
-    background-color: #24493E;
+    background-color: #5285a6;
 }
 QMenu::separator {
     height: 1px;
-    background: #3a3a3a;
+    background: #4e4e4e;
     margin: 4px 8px;
 }
 QToolTip {
-    background-color: #242424;
-    color: #ffffff;
-    border: 1px solid #333333;
+    background-color: #373737;
+    color: #eeeeee;
+    border: 1px solid #262626;
     padding: 4px;
 }
 QScrollBar:vertical, QScrollBar:horizontal {
@@ -213,13 +206,13 @@ QScrollBar:vertical, QScrollBar:horizontal {
     margin: 0;
 }
 QScrollBar::handle:vertical, QScrollBar::handle:horizontal {
-    background: #3a3a3a;
+    background: #5a5a5a;
     border-radius: 4px;
     min-height: 20px;
     min-width: 20px;
 }
 QScrollBar::handle:vertical:hover, QScrollBar::handle:horizontal:hover {
-    background: #24493E;
+    background: #5285a6;
 }
 QScrollBar::add-line, QScrollBar::sub-line {
     height: 0;
@@ -338,7 +331,7 @@ def overlay_sheet(background: int) -> str:
     they would be unreadable over a busy viewport.
     """
     alpha = round(255 * max(0, min(100, background)) / 100)
-    fill = f"rgba(30, 30, 30, {alpha})"
+    fill = f"rgba(68, 68, 68, {alpha})"
     return stylesheet() + f"""
 QWidget#MayaShortcutsPanel,
 QScrollArea,
@@ -347,20 +340,20 @@ QWidget#buttonCanvas {{
     background-color: {fill};
 }}
 QLabel#groupLabel {{
-    background-color: #1e1e1e;
+    background-color: #444444;
     border-radius: 3px;
     padding: 1px 5px;
 }}
 QLabel#moveGrip, QLabel#resizeGrip {{
-    background-color: #262626;
-    color: #8f8f8f;
-    border: 1px solid #333333;
+    background-color: #373737;
+    color: #aaaaaa;
+    border: 1px solid #2e2e2e;
     border-radius: 4px;
     padding: 0;
     font-size: 13px;
 }}
 QLabel#moveGrip:hover, QLabel#resizeGrip:hover {{
     color: #ffffff;
-    border-color: #24493E;
+    border-color: #5285a6;
 }}
 """
