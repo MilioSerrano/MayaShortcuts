@@ -103,6 +103,20 @@ QPushButton:disabled {
     color: #8a8a8a;
 }
 
+QPushButton#newButton {
+    background-color: #2f2f2f;
+    color: #ffffff;
+    font-weight: bold;
+    border: 1px solid #222222;
+}
+QPushButton#newButton:hover {
+    background-color: #3a3a3a;
+    border-color: #5285a6;
+}
+QPushButton#newButton:pressed {
+    background-color: #252525;
+}
+
 QPushButton#shortcutButton {
     background-color: #5d5d5d;
     color: #eeeeee;

@@ -543,6 +543,7 @@ class ShortcutsPanel(qt.QtWidgets.QWidget):
         self.status.setWordWrap(True)
 
         new = qt.QtWidgets.QPushButton("New")
+        new.setObjectName("newButton")
         new.setToolTip("Add a Python or MEL shortcut button")
         new.clicked.connect(self.add_by_hand)
 
