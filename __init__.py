@@ -4,7 +4,7 @@ A customizable bar of buttons for MEL and Python commands.
 
     import MayaShortcuts
     MayaShortcuts.show()          # open the bar
-    MayaShortcuts.guide()         # the illustrated guide, in a browser
+    MayaShortcuts.help()          # the illustrated help page, in a browser
     MayaShortcuts.add_to_shelf()  # a launcher on the shelf you have open
 
 Nothing here installs itself or edits a file it did not create. To have the bar
@@ -21,7 +21,7 @@ would be silently replaced by ``config.py`` the first time it was imported.
 __version__ = "1.0.0"
 
 __all__ = [
-    "show", "close", "guide", "add_to_shelf", "shortcuts", "reset", "diagnose",
+    "show", "close", "help", "add_to_shelf", "shortcuts", "reset", "diagnose",
     "export_bar", "import_bar",
     "settings_folder",
 ]
@@ -33,20 +33,20 @@ def show():
     return ui.show()
 
 
-def guide():
-    """Open GUIDE.html in the default browser, from wherever this package lives.
+def help():
+    """Open HELP.html in the default browser, from wherever this package lives.
 
     Returns the path, or None when the file is not beside the package -- which
-    means a partial sync, since the guide ships with the tool.
+    means a partial sync, since the help file ships with the tool.
     """
     import webbrowser
 
     from . import config
 
-    path = config.PACKAGE_DIR / "GUIDE.html"
+    path = config.PACKAGE_DIR / "HELP.html"
     if not path.is_file():
         import maya.cmds as cmds
-        cmds.warning(f"The guide is not at {path}. Sync the tool folder.")
+        cmds.warning(f"The help file is not at {path}. Sync the tool folder.")
         return None
     webbrowser.open(path.as_uri())
     return path

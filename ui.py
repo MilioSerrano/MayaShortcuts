@@ -548,12 +548,12 @@ class ShortcutsPanel(qt.QtWidgets.QWidget):
         new.clicked.connect(self.add_by_hand)
 
         more = qt.QtWidgets.QPushButton("...")
-        more.setToolTip("Guide, shelf button, backup and panel options")
+        more.setToolTip("Help, shelf button, backup and panel options")
         more.setMaximumWidth(28)
         more.clicked.connect(self._show_options)
 
         # One row, so the bar costs a single line of height before the buttons
-        # start. Guide and Shelf are used once and live in the options menu.
+        # start. Help and Shelf are used once and live in the options menu.
         toolbar = qt.QtWidgets.QHBoxLayout()
         toolbar.setSpacing(3)
         if overlay:
@@ -1077,7 +1077,7 @@ class ShortcutsPanel(qt.QtWidgets.QWidget):
 
         menu.addAction("Pick tool from Maya...", self.add_by_pick)
         menu.addSeparator()
-        menu.addAction("Guide", self.open_guide)
+        menu.addAction("Help", self.open_help)
         menu.addAction("Add a button to the shelf", self.add_to_shelf)
         menu.addAction("Hotkeys...", self.set_hotkeys)
         menu.addSeparator()
@@ -1149,10 +1149,10 @@ class ShortcutsPanel(qt.QtWidgets.QWidget):
         config.set_value(key, value)
         self.rebuild()
 
-    def open_guide(self):
-        from . import guide
-        if guide() is None:
-            self.say("The guide is not next to the tool on disk. Sync the tool folder.")
+    def open_help(self):
+        from . import help as open_help_page
+        if open_help_page() is None:
+            self.say("The help file is not next to the tool on disk. Sync the tool folder.")
 
     def add_to_shelf(self):
         from . import shelf
